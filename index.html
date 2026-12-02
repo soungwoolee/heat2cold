@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>냉탕과 열정사이 · 불금 소셜 사우나</title>
-<meta name="description" content="우리끼리 불금에 즐기는 소셜 사우나 · EP.02 12월 18일 금요일 · 대기 신청 받는 중">
+<meta name="description" content="우리끼리 불금에 즐기는 소셜 사우나 · EP.02 12월 18일 금요일 · 신청 받는 중">
 <meta property="og:title" content="냉탕과 열정사이 · 불금 소셜 사우나">
-<meta property="og:description" content="EP.01 마감 · EP.02 12.18 FRI 대기 신청 받는 중">
+<meta property="og:description" content="EP.01 마감 · EP.02 12.18 FRI 신청 받는 중">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://heat2cold.netlify.app/">
 <meta property="og:image" content="https://heat2cold.netlify.app/og.jpg">
@@ -86,6 +86,11 @@ button:active{transform:translateY(3px);box-shadow:0 1px 0 #9e1a21}
 button:disabled{opacity:.6}
 .done{text-align:center;padding:14px 0 4px}
 .done h2{margin:0;font:700 30px Gaegu,cursive;color:var(--red)}
+.acct{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px 0 6px;font-size:17px}
+.acct b{letter-spacing:.5px}
+button.mini{width:auto;margin:0;padding:6px 12px;font-size:15px;box-shadow:0 3px 0 #9e1a21}
+.toss[hidden]{display:none}
+.toss{display:block;margin:10px 0 4px;padding:12px;border-radius:14px;background:#0064FF;color:#fff;font-weight:700;text-decoration:none}
 .err{color:var(--red);font-size:13px;margin-top:8px}
 .confetti{position:fixed;top:-30px;font-size:24px;pointer-events:none;z-index:9;animation:fall 2.2s ease-in forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
@@ -114,14 +119,14 @@ footer a{color:var(--ink)}
   <div class="marquee" aria-hidden="true"><div>♨ 사우나 → 🧊 냉탕 → 🪑 쉬기 → 반복 → 토토노우 &nbsp; ♨ 사우나 → 🧊 냉탕 → 🪑 쉬기 → 반복 → 토토노우 &nbsp; ♨ 사우나 → 🧊 냉탕 → 🪑 쉬기 → 반복 → 토토노우 &nbsp; ♨ 사우나 → 🧊 냉탕 → 🪑 쉬기 → 반복 → 토토노우 &nbsp;</div></div>
 
   <section class="ticket" id="ep02">
-    <span class="chip">대기 신청 받는 중</span>
+    <span class="chip">신청 받는 중</span>
     <div class="ep"><h2>EP.02</h2><span class="dday" id="dday"></span></div>
     <p class="meta">12월 18일 금요일 저녁 8시~10시 · 강남사우나 (대치동 학여울역)</p>
     <p class="meta">16명 · 25,000원</p>
     <div class="perf"></div>
 
-    <form id="wait" name="ep02-wait" method="POST" data-netlify="true" netlify-honeypot="bot">
-      <input type="hidden" name="form-name" value="ep02-wait">
+    <form id="wait" name="ep02" method="POST" data-netlify="true" netlify-honeypot="bot">
+      <input type="hidden" name="form-name" value="ep02">
       <p hidden><label>bot <input name="bot"></label></p>
       <label for="name">이름</label>
       <input id="name" name="name" type="text" required autocomplete="name">
@@ -134,14 +139,29 @@ footer a{color:var(--ink)}
       </div>
       <label for="insta">인스타 아이디 (선택)</label>
       <input id="insta" name="insta" type="text" placeholder="@">
-      <label class="agree"><input type="checkbox" name="ok" value="동의" required> 다음 회차 안내를 위한 개인정보(이름 · 연락처) 수집에 동의합니다</label>
-      <button type="submit">대기 신청하기 ♨</button>
+      <label class="agree"><input type="checkbox" name="ok" value="동의" required> 신청 확인과 안내 문자를 위한 개인정보(이름 · 연락처) 수집에 동의합니다</label>
+      <button type="submit">신청하기 ♨</button>
       <p class="err" id="err" hidden>전송이 안 됐어요 잠시 후 다시 눌러 주세요</p>
     </form>
     <div class="done" id="done" hidden>
-      <h2>대기 신청 완료!</h2>
-      <p class="meta">신청이 열리면 문자로 제일 먼저 알려 드릴게요</p>
+      <h2>신청 받았어요!</h2>
+      <p class="meta"><b>25,000원</b>을 입금하면 예약이 확정돼요</p>
+      <div class="acct">
+        <span>신한 <b id="acctNo">110-413-287617</b></span>
+        <button type="button" class="mini" id="copyBtn">계좌 복사</button>
+      </div>
+      <a class="toss" id="tossBtn" href="#" hidden>토스로 바로 보내기</a>
+      <p class="meta">보내는 분 이름은 <b>신청한 이름 그대로</b> 적어 주세요</p>
+      <button type="button" id="paidBtn">입금했어요 ♨</button>
+      <p class="err" id="err2" hidden>전송이 안 됐어요 잠시 후 다시 눌러 주세요</p>
     </div>
+    <div class="done" id="done2" hidden>
+      <h2>입금 확인 중이에요</h2>
+      <p class="meta">확인되면 확정 문자를 보내 드릴게요</p>
+    </div>
+    <form name="ep02-paid" data-netlify="true" netlify-honeypot="bot" hidden>
+      <input name="name"><input name="phone"><input name="bot">
+    </form>
   </section>
 
   <section class="ticket">
@@ -197,9 +217,25 @@ f.addEventListener('submit',async e=>{
     const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()});
     if(!r.ok)throw 0;
     f.hidden=true;document.getElementById('done').hidden=false;
+    window._me={name:f.name.value,phone:f.phone.value};
     for(let i=0;i<28;i++){const c=document.createElement('div');c.className='confetti';c.textContent=['♨','🧊','🔥','🐷'][i%4];
       c.style.left=Math.random()*100+'vw';c.style.animationDelay=Math.random()*.6+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),3200)}
   }catch(_){b.disabled=false;document.getElementById('err').hidden=false}
+});
+// 입금 안내
+const TOSS='supertoss://send?bank=%EC%8B%A0%ED%95%9C&accountNo=110413287617&amount=25000';
+if(TOSS){const a=document.getElementById('tossBtn');a.href=TOSS;a.hidden=false}
+document.getElementById('copyBtn').addEventListener('click',async e=>{
+  try{await navigator.clipboard.writeText(document.getElementById('acctNo').textContent.replace(/-/g,''));e.target.textContent='복사됐어요'}catch(_){e.target.textContent='길게 눌러 복사'}
+});
+document.getElementById('paidBtn').addEventListener('click',async e=>{
+  const b=e.target;b.disabled=true;document.getElementById('err2').hidden=true;
+  try{
+    const me=window._me||{};
+    const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({'form-name':'ep02-paid',name:me.name||'',phone:me.phone||''}).toString()});
+    if(!r.ok)throw 0;
+    document.getElementById('done').hidden=true;document.getElementById('done2').hidden=false;
+  }catch(_){b.disabled=false;document.getElementById('err2').hidden=false}
 });
 </script>
 </body>
