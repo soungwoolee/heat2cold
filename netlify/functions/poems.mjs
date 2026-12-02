@@ -10,6 +10,15 @@ export default async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: CORS });
   const store = getStore({ name: "poems", consistency: "strong" });
   if (req.method === "GET") {
+    const url = new URL(req.url);
+    if (url.searchParams.get("tally") === "h2c-ep01-1120") {
+      const vs = getStore({ name: "votes", consistency: "strong" });
+      const { blobs: vb } = await vs.list();
+      const all = (await Promise.all(vb.map((b) => vs.get(b.key, { type: "json" })))).filter(Boolean);
+      const count = {};
+      all.forEach((v) => { count[v.id] = (count[v.id] || 0) + 1; });
+      return json({ voters: all.length, count, votes: all });
+    }
     const { blobs } = await store.list();
     const items = (await Promise.all(blobs.map((b) => store.get(b.key, { type: "json" })))).filter(Boolean);
     items.sort((a, b) => (a.at < b.at ? 1 : -1));
@@ -22,6 +31,14 @@ export default async (req) => {
     const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
     await store.setJSON(id, { id, by: clean(body.by, 24) || "익명", lines, reactions: {}, comments: [], at: new Date().toISOString() });
     return json({ ok: true, id });
+  }
+  if (body.action === "vote") {
+    const key = clean(body.key, 40).replace(/[^a-z0-9]/gi, "");
+    const vid = clean(body.id, 40);
+    if (key.length < 8 || !vid || !(await store.get(vid, { type: "json" }))) return json({ ok: false }, 400);
+    const vs = getStore({ name: "votes", consistency: "strong" });
+    await vs.setJSON(key, { key, id: vid, at: new Date().toISOString() });
+    return json({ ok: true });
   }
   const id = clean(body.id, 40);
   const item = id && (await store.get(id, { type: "json" }));

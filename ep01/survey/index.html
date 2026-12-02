@@ -1,0 +1,76 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>EP.01 후기 · 냉탕과 열정사이</title>
+<meta property="og:title" content="EP.01 후기 · 냉탕과 열정사이">
+<meta property="og:image" content="https://heat2cold.netlify.app/og.jpg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&display=swap">
+<style>
+@font-face{font-family:EJ;src:url(/fonts/BMEULJIRO.woff2) format("woff2");font-display:swap}
+:root{--bg:#2b1d14;--ink:#2b1d14;--paper:#fffaf0;--red:#c8162b;--brown:#6b4a35;--lemon:#f4d84a;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:#f6eed8;font-family:-apple-system,"Apple SD Gothic Neo",sans-serif;padding:0 max(12px,env(safe-area-inset-right,0px)) 6px max(12px,env(safe-area-inset-left,0px))}
+.wrap{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:7px}
+header{margin:0 -12px;padding:8px 14px 7px;text-align:center;background:linear-gradient(rgba(0,0,0,.12),rgba(0,0,0,.25)),repeating-linear-gradient(90deg,#8e8a83 0 2px,transparent 2px 30px),repeating-linear-gradient(0deg,#8e8a83 0 2px,transparent 2px 30px),#cf2129}
+header h1{margin:0;font-family:EJ,sans-serif;font-weight:400;font-size:26px;line-height:1.2;color:#fff;text-shadow:0 3px 0 var(--ink)}
+header p{margin:2px 0 0;color:#fff;font-size:13px}
+.card{background:var(--paper);color:var(--ink);border-radius:10px;border:3px solid #3b2a20;padding:9px 11px;display:flex;flex-direction:column;gap:7px}
+.q{margin:0 0 5px;font-family:EJ,sans-serif;font-weight:400;font-size:15px;line-height:1.3;color:var(--red)}
+.q i{font-style:normal;color:var(--brown);margin-right:4px}
+.opts{display:flex;gap:5px}
+.opts label{flex:1;min-width:0}
+.opts input{position:absolute;opacity:0;pointer-events:none}
+.opts span{display:block;text-align:center;padding:7px 2px;border:2px solid #d8ccb2;border-radius:7px;background:#fff;font-size:12.5px;white-space:nowrap;cursor:pointer}
+.opts input:checked+span{border-color:var(--red);background:#fff1ef;color:var(--red);font-weight:700}
+.opts input:focus-visible+span{outline:3px solid var(--lemon)}
+textarea{display:block;width:100%;height:42px;font:inherit;font-size:16px;line-height:1.45;border:2px solid #d8ccb2;border-radius:7px;padding:7px 9px;background:#fff;color:var(--ink);resize:none;overflow:hidden}
+textarea:focus{outline:none;border-color:var(--red)}
+.route span{font-size:11.5px;padding:7px 1px}.thanks{margin:0;text-align:center;font-size:13px;line-height:1.5;color:#f6eed8}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.num{width:100%;font:inherit;font-size:16px;padding:6px 9px;border:2px solid #d8ccb2;border-radius:7px;background:#fff;color:var(--ink)}.num:focus{outline:none;border-color:var(--red)}.sm{font-family:-apple-system,sans-serif;font-size:11px;color:var(--brown)}
+.wait{display:inline-block;margin-top:16px;font-family:EJ,sans-serif;font-size:19px;background:var(--red);color:#fff;text-decoration:none;border-radius:10px;padding:12px 22px}
+.go{width:100%;font-family:EJ,sans-serif;font-size:19px;border:0;border-radius:10px;background:var(--lemon);color:var(--ink);padding:9px;cursor:pointer}
+.go:disabled{opacity:.5}
+.msg{text-align:center;font-size:13px;margin:0}.msg:empty{display:none}
+.done{text-align:center;padding:36px 16px}
+.done h2{font-family:EJ,sans-serif;font-weight:400;font-size:28px;color:var(--red);margin:0 0 8px}
+.done p{margin:0;font-size:15px;line-height:1.7}
+</style></head><body>
+<header><h1>오늘 어떠셨어요?</h1><p>HEAT2COLD EP.01 · (장~문 작성 환영)</p></header>
+<div class="wrap">
+<form id="f" name="ep01-survey" method="POST" data-netlify="true" netlify-honeypot="bot" class="wrap">
+  <input type="hidden" name="form-name" value="ep01-survey">
+  <p hidden><input name="bot"></p>
+  <section class="card">
+    <div class="row2"><div><h2 class="q">성별</h2><div class="opts"><label><input type="radio" name="sex" value="남"><span>남</span></label><label><input type="radio" name="sex" value="여"><span>여</span></label></div></div>
+    <div><h2 class="q">나이</h2><input class="num" name="age" type="number" inputmode="numeric" min="15" max="99" placeholder="예: 31"></div></div>
+    <div><h2 class="q">냉탕과 열정사이는 어떻게 알고 오셨나요?</h2><div class="opts route"><label><input type="radio" name="route" value="운영진 지인"><span>운영진 지인</span></label><label><input type="radio" name="route" value="참가자 지인"><span>참가자 지인</span></label><label><input type="radio" name="route" value="인스타 광고"><span>인스타 광고</span></label><label><input type="radio" name="route" value="인스타 초청"><span>인스타 초청</span></label><label><input type="radio" name="route" value="기타"><span>기타</span></label></div><input class="num" id="etc" name="route_etc" placeholder="어떻게 알고 오셨는지 적어 주세요" hidden style="margin-top:5px"></div>
+  </section>
+  <section class="card">
+    <div><h2 class="q"><i>1</i>평소 사우나나 목욕탕은 얼마나 자주 가세요?</h2><div class="opts"><label><input type="radio" name="freq" value="주 1회 이상"><span>주 1회 이상</span></label><label><input type="radio" name="freq" value="월 1~3회"><span>월 1~3회</span></label><label><input type="radio" name="freq" value="분기 1회"><span>분기 1회</span></label><label><input type="radio" name="freq" value="연 1회 이하"><span>연 1회 이하</span></label></div></div>
+    <div><h2 class="q"><i>2</i>오늘 행사는 전체적으로 얼마나 만족스러우셨나요?</h2><div class="opts"><label><input type="radio" name="sat" value="1"><span>1 아쉬움</span></label><label><input type="radio" name="sat" value="2"><span>2</span></label><label><input type="radio" name="sat" value="3"><span>3</span></label><label><input type="radio" name="sat" value="4"><span>4</span></label><label><input type="radio" name="sat" value="5"><span>5 최고</span></label></div></div>
+    <div><h2 class="q"><i>3</i>다음 세션에도 참여하실 것 같나요?</h2><div class="opts"><label><input type="radio" name="again" value="꼭 올래요"><span>꼭 올래요</span></label><label><input type="radio" name="again" value="아마도"><span>아마도</span></label><label><input type="radio" name="again" value="글쎄요"><span>글쎄요</span></label><label><input type="radio" name="again" value="아니요"><span>아니요</span></label></div></div>
+  </section>
+  <section class="card">
+    <div><h2 class="q"><i>4</i>오늘 토토노우를 경험하셨나요? 어땠는지도 들려주세요</h2><textarea name="totonou"></textarea></div>
+    <div><h2 class="q"><i>5</i>오늘 이 행사가 없었다면 원래 하려던 계획이 있었나요? 평소 금요일 밤에는 주로 뭐 하세요?</h2><textarea name="instead"></textarea></div>
+    <div><h2 class="q"><i>6</i>다음 세션에서 한 가지를 바꿀 수 있다면, 무엇을 바꾸고 싶으세요?</h2><textarea name="change"></textarea></div>
+  </section>
+  <p class="thanks">오늘 함께해 주셔서 진심으로 감사합니다 🙏</p>
+  <button class="go" id="go">보내기</button>
+  <p class="msg" id="msg" aria-live="polite"></p>
+</form>
+<section class="card done" id="done" hidden><h2>고마워요 🧖</h2><p>오늘 와 주셔서 정말 감사했어요</p><a class="wait" href="https://heat2cold.netlify.app/#ep02">EP.02 (12/11) 대기 신청하기</a></section>
+</div>
+<script>
+document.querySelectorAll('textarea').forEach(t=>t.addEventListener('input',()=>{t.style.height='42px';t.style.height=Math.max(42,t.scrollHeight+4)+'px'}));
+document.querySelectorAll('input[name=route]').forEach(r=>r.addEventListener('change',()=>{const e=document.getElementById('etc');e.hidden=r.value!=='기타';if(!e.hidden)e.focus()}));
+const f=document.getElementById('f'),go=document.getElementById('go'),msg=document.getElementById('msg');
+f.addEventListener('submit',async e=>{e.preventDefault();
+  const d=new FormData(f);
+  if(!['totonou','instead','change'].some(k=>(d.get(k)||'').trim())&&!d.get('freq')&&!d.get('sat')){msg.textContent='하나라도 남겨 주세요';return}
+  go.disabled=true;msg.textContent='보내는 중…';
+  try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(d).toString()});
+    if(!r.ok)throw 0;f.hidden=true;document.getElementById('done').hidden=false;scrollTo(0,0);}
+  catch(x){go.disabled=false;msg.textContent='잠시 후 다시 눌러 주세요';}
+});
+</script>
+</body></html>
