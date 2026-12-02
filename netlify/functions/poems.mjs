@@ -22,7 +22,8 @@ export default async (req) => {
     const { blobs } = await store.list();
     const items = (await Promise.all(blobs.map((b) => store.get(b.key, { type: "json" })))).filter(Boolean);
     items.sort((a, b) => (a.at < b.at ? 1 : -1));
-    return json(items);
+    // 작성자 아이디는 밖으로 내보내지 않는다
+    return json(items.map(({ by, ...rest }) => rest));
   }
   const body = await req.json().catch(() => ({}));
   if (body.action === "add") {

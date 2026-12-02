@@ -57,7 +57,6 @@ function card(p){
  const cms=p.comments.map(c=>`<div class="cm"><b>${esc(c.nick)}</b>${esc(c.text)}</div>`).join('');
  return `<article class="card" data-id="${p.id}">
   <div class="lines"><b>사</b><span>${esc(p.lines[0])}</span><b>우</b><span>${esc(p.lines[1])}</span><b>나</b><span>${esc(p.lines[2])}</span></div>
-  <div class="by">${esc(p.by)}</div>
   <div class="reacts">${r}<button class="ctog">💬 ${p.comments.length}</button></div>
   <div class="comments" hidden>${cms||'<div class="cm" style="color:#a8927a">첫 댓글을 남겨 주세요</div>'}
    <form class="cform"><input name="nick" placeholder="닉네임" maxlength="12" value="${esc(nick)}"><input name="text" placeholder="댓글" maxlength="120" required><button>남기기</button></form></div>
